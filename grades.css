@@ -14,3 +14,27 @@
   background:#1769aa; color:white; font-size:18px; font-weight:800;
 }
 #gradeForm .form-grid { margin-bottom:12px; }
+
+
+.grade-student-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 10px;
+  border: 1px solid var(--border, #d9e0e8);
+  border-radius: 10px;
+  background: var(--surface, #fff);
+}
+.grade-student-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(23, 105, 170, 0.06);
+  cursor: pointer;
+}
+.grade-student-option input { width: auto; margin: 0; }
+.grade-student-option small { display: block; color: var(--muted, #667085); }

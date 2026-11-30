@@ -1,4 +1,3 @@
-
 // ZNÁMKOVÁNÍ – samostatný modul
 (() => {
   "use strict";
@@ -35,13 +34,11 @@
     const value = data.schedules[classId]?.[day]?.[period];
     return !value ? [] : Array.isArray(value) ? value : [value];
   };
-  const studentGroup = student => student.group || "all";
 
   function populateLessons() {
     const teacher = $("#gradeTeacher").value;
     const classId = $("#gradeClass").value;
-    const date = $("#gradeDate").value;
-    const day = dayFromDate(date);
+    const day = dayFromDate($("#gradeDate").value);
     const select = $("#gradeLesson");
     select.innerHTML = "";
     if (!day) {
@@ -49,9 +46,8 @@
       populateStudents();
       return;
     }
-    const periods = data.periods;
     let count = 0;
-    periods.forEach(period => {
+    data.periods.forEach(period => {
       const items = getItems(classId, day, period);
       items.forEach((item, index) => {
         if (item.shortTeacher !== teacher) return;
@@ -70,7 +66,7 @@
   function populateStudents() {
     const classId = $("#gradeClass").value;
     const lessonValue = $("#gradeLesson").value;
-    const select = $("#gradeStudent");
+    const container = $("#gradeStudents");
     const students = data.students[classId] || [];
     let group = "all";
     if (lessonValue) {
@@ -78,11 +74,13 @@
       const items = getItems(classId, dayFromDate($("#gradeDate").value), period);
       if (items.length > 1) group = Number(indexText) === 0 ? "A" : "B";
     }
-    const visible = students.filter(student => group === "all" || studentGroup(student) === group);
-    select.innerHTML = visible.map(student =>
-      `<option value="${esc(student.id)}">${esc(student.name)}${student.group ? ` · skupina ${esc(student.group)}` : ""}</option>`
-    ).join("");
-    if (!visible.length) select.innerHTML = '<option value="">Nejsou dostupní žáci</option>';
+    const visible = students.filter(student => group === "all" || (student.group || "all") === group);
+    container.innerHTML = visible.map(student => `
+      <label class="grade-student-option">
+        <input type="checkbox" name="gradeStudent" value="${esc(student.id)}">
+        <span>${esc(student.name)}${student.group ? ` <small>Skupina ${esc(student.group)}</small>` : ""}</span>
+      </label>
+    `).join("") || '<div class="empty-state">Nejsou dostupní žáci.</div>';
     $("#gradeGroupHint").textContent = group === "all"
       ? "Zobrazeni jsou všichni žáci třídy."
       : `Zobrazena je pouze stálá skupina ${group}.`;
@@ -110,9 +108,7 @@
         <h4>${esc(g.studentName)} <span class="grade-mark">${esc(g.grade)}</span></h4>
         <p><strong>Předmět:</strong> ${esc(g.subject)} · <strong>Učitel:</strong> ${esc(g.teacherName)}</p>
         <p><strong>Váha:</strong> ${esc(g.weight)}${g.note ? ` · ${esc(g.note)}` : ""}</p>
-        <div class="item-actions">
-          <button class="danger-button" data-grade-delete="${esc(g.id)}">Smazat známku</button>
-        </div>
+        <div class="item-actions"><button class="danger-button" data-grade-delete="${esc(g.id)}">Smazat známku</button></div>
       </article>
     `).join("");
   }
@@ -134,36 +130,43 @@
     $("#gradeForm").addEventListener("submit", event => {
       event.preventDefault();
       const lessonValue = $("#gradeLesson").value;
-      const studentId = $("#gradeStudent").value;
-      if (!lessonValue || !studentId) {
-        alert("Vyber hodinu a žáka.");
+      const selectedIds = [...document.querySelectorAll('#gradeStudents input[name="gradeStudent"]:checked')]
+        .map(input => input.value);
+      if (!lessonValue || !selectedIds.length) {
+        alert("Vyber hodinu a alespoň jednoho žáka.");
         return;
       }
       const [period, indexText] = lessonValue.split("|");
       const classId = $("#gradeClass").value;
       const day = dayFromDate($("#gradeDate").value);
       const item = getItems(classId, day, period)[Number(indexText)];
-      const student = (data.students[classId] || []).find(s => s.id === studentId);
-      if (!item || !student) return;
       const teacherCode = $("#gradeTeacher").value;
-      grades.unshift({
-        id: makeId(),
-        date: $("#gradeDate").value,
-        classId,
-        period,
-        subject: item.subject,
-        teacherCode,
-        teacherName: data.teacherNames[teacherCode],
-        studentId,
-        studentName: student.name,
-        grade: $("#gradeValue").value,
-        weight: $("#gradeWeight").value,
-        note: $("#gradeNote").value.trim(),
-        createdAt: new Date().toISOString()
+      if (!item) return;
+
+      const selectedStudents = (data.students[classId] || [])
+        .filter(student => selectedIds.includes(student.id));
+      selectedStudents.forEach(student => {
+        grades.unshift({
+          id: makeId(),
+          date: $("#gradeDate").value,
+          classId,
+          period,
+          subject: item.subject,
+          teacherCode,
+          teacherName: data.teacherNames[teacherCode],
+          studentId: student.id,
+          studentName: student.name,
+          grade: $("#gradeValue").value,
+          weight: $("#gradeWeight").value,
+          note: $("#gradeNote").value.trim(),
+          createdAt: new Date().toISOString()
+        });
       });
       save();
+      document.querySelectorAll('#gradeStudents input[name="gradeStudent"]').forEach(input => input.checked = false);
       $("#gradeNote").value = "";
       renderGradeList();
+      alert(`Známka byla zapsána ${selectedStudents.length} žákům.`);
     });
 
     $("#gradeFilterTeacher").addEventListener("change", renderGradeList);
@@ -181,20 +184,12 @@
     renderGradeList();
   }
 
-  document.querySelectorAll(".nav-button").forEach(button => {
-    button.addEventListener("click", () => {
-      if (button.dataset.page === "grades") {
-        setupOnce();
-      }
-    });
-  });
   let initialized = false;
   function setupOnce() {
     if (initialized) return;
     initialized = true;
     setup();
   }
-  // Při prvním otevření stránky známek se formulář inicializuje.
   const gradesNav = document.querySelector('.nav-button[data-page="grades"]');
   if (gradesNav) gradesNav.addEventListener("click", setupOnce);
 })();
