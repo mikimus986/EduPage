@@ -38,3 +38,68 @@
 }
 .grade-student-option input { width: auto; margin: 0; }
 .grade-student-option small { display: block; color: var(--muted, #667085); }
+
+/* Přehled známek – jeden řádek pro každého žáka */
+.student-grade-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border, #d9e0e8);
+  border-radius: 12px;
+  background: var(--surface, #fff);
+}
+.student-grade-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+.student-grade-table th,
+.student-grade-table td {
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--border, #e4e8ee);
+  text-align: left;
+  vertical-align: middle;
+}
+.student-grade-table th {
+  background: var(--surface, #f5f8fb);
+  color: var(--text, #263445);
+  font-size: 13px;
+}
+.student-grade-table tbody tr:last-child td { border-bottom: 0; }
+.student-grade-table tbody tr:hover { background: rgba(23, 105, 170, .035); }
+.student-class-label {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted, #667085);
+  font-size: 12px;
+  font-weight: 400;
+}
+.student-grade-list { display: flex; flex-wrap: wrap; gap: 7px; }
+.student-grade-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px 5px 9px;
+  border: 1px solid var(--border, #d9e0e8);
+  border-radius: 8px;
+  background: var(--surface, #f8fafc);
+  white-space: nowrap;
+}
+.student-grade-chip > strong { color: #1769aa; font-size: 16px; }
+.student-grade-chip small { color: var(--muted, #667085); font-size: 11px; }
+.grade-chip-delete {
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted, #667085);
+  cursor: pointer;
+  font-size: 17px;
+  line-height: 18px;
+}
+.grade-chip-delete:hover { background: #fee4e2; color: #b42318; }
+.no-grades { color: var(--muted, #98a2b3); font-size: 13px; }
+.student-average { width: 90px; text-align: center !important; }
+.student-average strong { display: inline-block; min-width: 48px; padding: 7px 9px; border-radius: 8px; background: rgba(23, 105, 170, .1); color: #1769aa; font-size: 16px; }
+.grade-average-hint { margin: 9px 2px 0; color: var(--muted, #667085); font-size: 12px; }

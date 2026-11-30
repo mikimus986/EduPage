@@ -92,25 +92,52 @@
 
   function renderGradeList() {
     const teacher = $("#gradeFilterTeacher").value;
-    const classId = $("#gradeFilterClass").value;
+    const classFilter = $("#gradeFilterClass").value;
     const filtered = grades.filter(g =>
       (teacher === "all" || g.teacherCode === teacher) &&
-      (classId === "all" || g.classId === classId)
-    ).sort((a,b) => b.date.localeCompare(a.date));
+      (classFilter === "all" || g.classId === classFilter)
+    );
+
+    const classes = classFilter === "all" ? data.classes : [classFilter];
+    const rows = [];
+    classes.forEach(classId => {
+      (data.students[classId] || []).forEach(student => {
+        const studentGrades = filtered
+          .filter(g => g.classId === classId && g.studentId === student.id)
+          .sort((a,b) => b.date.localeCompare(a.date) || (b.createdAt || "").localeCompare(a.createdAt || ""));
+        const totalWeight = studentGrades.reduce((sum, g) => sum + Number(g.weight || 1), 0);
+        const weightedTotal = studentGrades.reduce((sum, g) => sum + Number(g.grade) * Number(g.weight || 1), 0);
+        const average = totalWeight ? (weightedTotal / totalWeight).toFixed(2).replace(/\.00$/, "") : "—";
+        const marks = studentGrades.length ? studentGrades.map(g => `
+          <span class="student-grade-chip" title="${esc(g.date)} · ${esc(g.subject)} · ${esc(g.teacherName)} · váha ${esc(g.weight)}">
+            <strong>${esc(g.grade)}</strong><small>${esc(g.subject)}</small>
+            <button type="button" class="grade-chip-delete" data-grade-delete="${esc(g.id)}" aria-label="Smazat známku" title="Smazat známku">×</button>
+          </span>
+        `).join("") : '<span class="no-grades">Zatím bez známek</span>';
+        rows.push(`
+          <tr>
+            <td><strong>${esc(student.name)}</strong><small class="student-class-label">${esc(classId)}. třída${student.group ? ` · skupina ${esc(student.group)}` : ""}</small></td>
+            <td><div class="student-grade-list">${marks}</div></td>
+            <td class="student-average"><strong>${average}</strong></td>
+          </tr>
+        `);
+      });
+    });
+
     const list = $("#gradeList");
-    if (!filtered.length) {
-      list.innerHTML = '<div class="empty-state">Zatím tu nejsou žádné známky.</div>';
+    if (!rows.length) {
+      list.innerHTML = '<div class="empty-state">V této třídě nejsou žádní žáci.</div>';
       return;
     }
-    list.innerHTML = filtered.map(g => `
-      <article class="item-card grade-card">
-        <div class="item-meta">${esc(g.date)} · ${esc(g.classId)}. třída · ${esc(g.period)}. hodina</div>
-        <h4>${esc(g.studentName)} <span class="grade-mark">${esc(g.grade)}</span></h4>
-        <p><strong>Předmět:</strong> ${esc(g.subject)} · <strong>Učitel:</strong> ${esc(g.teacherName)}</p>
-        <p><strong>Váha:</strong> ${esc(g.weight)}${g.note ? ` · ${esc(g.note)}` : ""}</p>
-        <div class="item-actions"><button class="danger-button" data-grade-delete="${esc(g.id)}">Smazat známku</button></div>
-      </article>
-    `).join("");
+    list.innerHTML = `
+      <div class="student-grade-table-wrap">
+        <table class="student-grade-table">
+          <thead><tr><th>Žák</th><th>Známky</th><th>Průměr</th></tr></thead>
+          <tbody>${rows.join("")}</tbody>
+        </table>
+      </div>
+      <p class="grade-average-hint">Průměr je počítán podle vah jednotlivých známek.</p>
+    `;
   }
 
   function setup() {
