@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="cs">
 <head>
@@ -6,15 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Školní systém</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="grades.css">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon">Š</div>
-      <div>
-        <h1>Školní systém</h1>
-        <p>Rozvrhy, suplování a zprávy</p>
-      </div>
+      <div><h1>Školní systém</h1><p>Rozvrhy, suplování, známky a zprávy</p></div>
     </div>
     <div id="todayLabel" class="today-label"></div>
   </header>
@@ -22,207 +19,90 @@
   <nav class="navigation">
     <button class="nav-button active" data-page="timetable">Rozvrh</button>
     <button class="nav-button" data-page="substitutions">Suplování</button>
+    <button class="nav-button" data-page="grades">Známky</button>
     <button class="nav-button" data-page="messages">Zprávy</button>
   </nav>
 
   <main class="container">
     <section class="page active" id="page-timetable">
-      <div class="page-heading">
-        <div>
-          <h2>Rozvrh hodin</h2>
-          <p>Týdenní přehled nebo rozvrh pro vybraný den.</p>
-        </div>
-      </div>
-
+      <div class="page-heading"><div><h2>Rozvrh hodin</h2><p>Týdenní přehled nebo rozvrh pro vybraný den.</p></div></div>
       <div class="toolbar">
-        <label>
-          Třída
-          <select id="classSelect">
-            <option value="6">6. třída</option>
-            <option value="7">7. třída</option>
-            <option value="8">8. třída</option>
-            <option value="9" selected>9. třída</option>
-          </select>
-        </label>
-
-        <label>
-          Datum
-          <input type="date" id="dateSelect">
-        </label>
-
-        <div class="view-switch">
-          <button id="weeklyButton" class="secondary-button active">Týdenní</button>
-          <button id="dailyButton" class="secondary-button">Denní</button>
-        </div>
+        <label>Třída<select id="classSelect"><option value="6">6. třída</option><option value="7">7. třída</option><option value="8">8. třída</option><option value="9" selected>9. třída</option></select></label>
+        <label>Datum<input type="date" id="dateSelect"></label>
+        <div class="view-switch"><button id="weeklyButton" class="secondary-button active">Týdenní</button><button id="dailyButton" class="secondary-button">Denní</button></div>
       </div>
-
-      <div id="weeklyView" class="view-panel">
-        <div class="table-scroll">
-          <table class="timetable" id="weeklyTable"></table>
-        </div>
-        <p class="hint">Dny jsou vlevo a vyučovací hodiny nahoře.</p>
-      </div>
-
-      <div id="dailyView" class="view-panel hidden">
-        <div class="daily-heading">
-          <h3 id="dailyTitle">Denní rozvrh</h3>
-          <p id="dailyDate"></p>
-        </div>
-        <div id="dailyLessons" class="daily-lessons"></div>
-      </div>
+      <div id="weeklyView" class="view-panel"><div class="table-scroll"><table class="timetable" id="weeklyTable"></table></div><p class="hint">Dny jsou vlevo a vyučovací hodiny nahoře.</p></div>
+      <div id="dailyView" class="view-panel hidden"><div class="daily-heading"><h3 id="dailyTitle">Denní rozvrh</h3><p id="dailyDate"></p></div><div id="dailyLessons" class="daily-lessons"></div></div>
     </section>
 
     <section class="page" id="page-substitutions">
-      <div class="page-heading">
-        <div>
-          <h2>Suplování</h2>
-          <p>Suplování může platit pro více tříd, celou hodinu nebo jednu skupinu.</p>
-        </div>
-      </div>
-
+      <div class="page-heading"><div><h2>Suplování</h2><p>Suplování může platit pro více tříd, celou hodinu nebo jednu skupinu.</p></div></div>
       <form id="substitutionForm" class="form-card">
-        <h3 id="subFormTitle">Přidat suplování</h3>
-        <input type="hidden" id="substitutionId">
-
+        <h3 id="subFormTitle">Přidat suplování</h3><input type="hidden" id="substitutionId">
         <div class="form-grid">
-          <label>
-            Datum
-            <input type="date" id="subDate" required>
-          </label>
-
-          <div class="form-field">
-            <span class="field-title">Třídy</span>
-            <div class="class-checkboxes" id="subClasses">
-              <label><input type="checkbox" value="6" checked> 6. třída</label>
-              <label><input type="checkbox" value="7"> 7. třída</label>
-              <label><input type="checkbox" value="8"> 8. třída</label>
-              <label><input type="checkbox" value="9"> 9. třída</label>
-            </div>
-            <small class="hint">Můžeš označit jednu nebo více tříd.</small>
-          </div>
-
-          <label>
-            Hodina
-            <select id="subLesson" required>
-              <option value="1">1. hodina</option>
-              <option value="2">2. hodina</option>
-              <option value="3">3. hodina</option>
-              <option value="4">4. hodina</option>
-              <option value="5A">5A. hodina</option>
-              <option value="5B">5B. hodina</option>
-              <option value="6">6. hodina</option>
-              <option value="7">7. hodina</option>
-            </select>
-          </label>
-
-          <label>
-            Platnost suplování
-            <select id="subGroup">
-              <option value="all">Všechny skupiny / celá hodina</option>
-            </select>
-          </label>
-
-          <label>
-            Původní předmět
-            <input id="subOriginalSubject" placeholder="Např. Matematika">
-          </label>
-
-          <label>
-            Nový předmět
-            <input id="subSubject" placeholder="Prázdné = beze změny">
-          </label>
-
-          <label>
-            Původní učitel
-            <input id="subOriginalTeacher" placeholder="Např. Petra Soukupová">
-          </label>
-
-          <label>
-            Nový učitel
-            <input id="subTeacher" type="text" placeholder="Nový učitel">
-          </label>
-
-          <label>
-            Učebna
-            <input id="subRoom" placeholder="Např. 204">
-          </label>
+          <label>Datum<input type="date" id="subDate" required></label>
+          <div class="form-field"><span class="field-title">Třídy</span><div class="class-checkboxes" id="subClasses">
+            <label><input type="checkbox" value="6" checked> 6. třída</label><label><input type="checkbox" value="7"> 7. třída</label><label><input type="checkbox" value="8"> 8. třída</label><label><input type="checkbox" value="9"> 9. třída</label>
+          </div><small class="hint">Můžeš označit jednu nebo více tříd.</small></div>
+          <label>Hodina<select id="subLesson" required><option value="1">1. hodina</option><option value="2">2. hodina</option><option value="3">3. hodina</option><option value="4">4. hodina</option><option value="5A">5A. hodina</option><option value="5B">5B. hodina</option><option value="6">6. hodina</option><option value="7">7. hodina</option></select></label>
+          <label>Platnost suplování<select id="subGroup"><option value="all">Všechny skupiny / celá hodina</option></select></label>
+          <label>Původní předmět<input id="subOriginalSubject" placeholder="Např. Matematika"></label>
+          <label>Nový předmět<input id="subSubject" placeholder="Prázdné = beze změny"></label>
+          <label>Původní učitel<input id="subOriginalTeacher" placeholder="Např. Petra Soukupová"></label>
+          <label>Nový učitel<input id="subTeacher" type="text" placeholder="Nový učitel"></label>
+          <label>Učebna<input id="subRoom" placeholder="Např. 204"></label>
         </div>
-
-        <label class="cancel-lesson-option">
-          <input type="checkbox" id="subCancelled">
-          <span>
-            <strong>Zrušit hodinu</strong>
-            <small>Hodina se nebude konat a nebude potřeba zadávat zastupujícího učitele.</small>
-          </span>
-        </label>
-
-        <p id="groupHelp" class="hint">
-          Vyber datum, třídu a hodinu. Pokud je hodina rozdělena do skupin, můžeš zvolit jednu konkrétní skupinu.
-        </p>
-
-        <label>
-          Poznámka
-          <textarea id="subNote" rows="2" placeholder="Nepovinná poznámka"></textarea>
-        </label>
-
-        <div class="form-actions">
-          <button type="submit" class="primary-button" id="saveSubButton">Uložit suplování</button>
-          <button type="button" class="secondary-button hidden" id="cancelSubEdit">Zrušit úpravy</button>
-        </div>
+        <label class="cancel-lesson-option"><input type="checkbox" id="subCancelled"><span><strong>Zrušit hodinu</strong><small>Hodina se nebude konat a nebude potřeba zadávat zastupujícího učitele.</small></span></label>
+        <p id="groupHelp" class="hint">Vyber datum, třídu a hodinu. Pokud je hodina rozdělena do skupin, můžeš zvolit jednu konkrétní skupinu.</p>
+        <label>Poznámka<textarea id="subNote" rows="2" placeholder="Nepovinná poznámka"></textarea></label>
+        <div class="form-actions"><button type="submit" class="primary-button" id="saveSubButton">Uložit suplování</button><button type="button" class="secondary-button hidden" id="cancelSubEdit">Zrušit úpravy</button></div>
       </form>
-
-      <div class="list-heading">
-        <h3>Přehled suplování</h3>
-        <div class="filter-row">
-          <label>
-            Datum
-            <input type="date" id="filterSubDate">
-          </label>
-          <label>
-            Třída
-            <select id="filterSubClass">
-              <option value="all">Všechny třídy</option>
-              <option value="6">6. třída</option>
-              <option value="7">7. třída</option>
-              <option value="8">8. třída</option>
-              <option value="9">9. třída</option>
-            </select>
-          </label>
-        </div>
-      </div>
-
+      <div class="list-heading"><h3>Přehled suplování</h3><div class="filter-row">
+        <label>Datum<input type="date" id="filterSubDate"></label>
+        <label>Třída<select id="filterSubClass"><option value="all">Všechny třídy</option><option value="6">6. třída</option><option value="7">7. třída</option><option value="8">8. třída</option><option value="9">9. třída</option></select></label>
+      </div></div>
       <div id="substitutionList" class="item-list"></div>
     </section>
 
-    <section class="page" id="page-messages">
-      <div class="page-heading">
-        <div>
-          <h2>Školní zprávy</h2>
-          <p>Oznámení a důležité informace.</p>
+    <section class="page" id="page-grades">
+      <div class="page-heading"><div><h2>Známkování</h2><p>Učitel vybere své jméno a známku zapíše žákovi ze své hodiny.</p></div></div>
+      <div class="grade-info"><strong>Ukázkový režim:</strong> výběr učitele není chráněný heslem. Známky se ukládají pouze v tomto prohlížeči.</div>
+      <form id="gradeForm" class="form-card">
+        <h3>Zapsat známku</h3>
+        <div class="form-grid">
+          <label>Učitel<select id="gradeTeacher" required></select></label>
+          <label>Třída<select id="gradeClass" required></select></label>
+          <label>Datum hodiny<input type="date" id="gradeDate" required></label>
+          <label>Předmět a hodina<select id="gradeLesson" required></select></label>
+          <label>Žák<select id="gradeStudent" required></select></label>
+          <label>Známka<select id="gradeValue"><option value="1">1 – Výborný</option><option value="2">2 – Chvalitebný</option><option value="3">3 – Dobrý</option><option value="4">4 – Dostatečný</option><option value="5">5 – Nedostatečný</option></select></label>
+          <label>Váha známky<select id="gradeWeight"><option value="1">1 – běžná</option><option value="2">2 – větší</option><option value="3">3 – vysoká</option></select></label>
         </div>
-      </div>
+        <p id="gradeGroupHint" class="hint"></p>
+        <label>Poznámka<textarea id="gradeNote" rows="2" placeholder="Nepovinná poznámka"></textarea></label>
+        <button type="submit" class="primary-button">Uložit známku</button>
+      </form>
+      <div class="list-heading"><h3>Zapsané známky</h3><div class="filter-row">
+        <label>Učitel<select id="gradeFilterTeacher"><option value="all">Všichni učitelé</option></select></label>
+        <label>Třída<select id="gradeFilterClass"><option value="all">Všechny třídy</option></select></label>
+      </div></div>
+      <div id="gradeList" class="item-list"></div>
+    </section>
 
-      <form id="messageForm" class="form-card">
-        <h3>Nová zpráva</h3>
-        <label>
-          Nadpis
-          <input id="messageTitle" required maxlength="120" placeholder="Nadpis zprávy">
-        </label>
-        <label>
-          Text zprávy
-          <textarea id="messageText" rows="4" required placeholder="Napiš zprávu..."></textarea>
-        </label>
+    <section class="page" id="page-messages">
+      <div class="page-heading"><div><h2>Školní zprávy</h2><p>Oznámení a důležité informace.</p></div></div>
+      <form id="messageForm" class="form-card"><h3>Nová zpráva</h3>
+        <label>Nadpis<input id="messageTitle" required maxlength="120" placeholder="Nadpis zprávy"></label>
+        <label>Text zprávy<textarea id="messageText" rows="4" required placeholder="Napiš zprávu..."></textarea></label>
         <button type="submit" class="primary-button">Zveřejnit zprávu</button>
       </form>
-
-      <div class="list-heading"><h3>Všechny zprávy</h3></div>
-      <div id="messageList" class="message-list"></div>
+      <div class="list-heading"><h3>Všechny zprávy</h3></div><div id="messageList" class="message-list"></div>
     </section>
   </main>
-
-  <footer class="footer">Školní systém · Rozvrhy a suplování</footer>
-
+  <footer class="footer">Školní systém · Rozvrhy, suplování a známky</footer>
   <script src="data.js"></script>
+  <script src="students.js"></script>
   <script src="script.js"></script>
+  <script src="grades.js"></script>
 </body>
 </html>

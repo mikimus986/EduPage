@@ -1,0 +1,16 @@
+
+.grade-info {
+  margin: 0 0 16px;
+  padding: 13px 16px;
+  border: 1px solid var(--border, #d9e0e8);
+  border-radius: 12px;
+  background: var(--surface, #f5f8fb);
+  color: var(--text, #263445);
+}
+.grade-card h4 { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.grade-mark {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:36px; min-height:36px; border-radius:10px;
+  background:#1769aa; color:white; font-size:18px; font-weight:800;
+}
+#gradeForm .form-grid { margin-bottom:12px; }
