@@ -65,15 +65,16 @@
     </section>
 
     <section class="page" id="page-grades">
-      <div class="page-heading"><div><h2>Známkování</h2><p>Učitel vybere své jméno a známku zapíše žákovi ze své hodiny.</p></div></div>
+      <div class="page-heading"><div><h2>Známkování</h2><p>Nejdříve vyber své jméno, potom předmět. Známky lze zapisovat pouze z předmětů, které podle rozvrhu učíš.</p></div></div>
       <div class="grade-info"><strong>Ukázkový režim:</strong> výběr učitele není chráněný heslem. Známky se ukládají pouze v tomto prohlížeči.</div>
       <form id="gradeForm" class="form-card">
         <h3>Zapsat známku</h3>
         <div class="form-grid">
-          <label>Učitel<select id="gradeTeacher" required></select></label>
+          <label>Nejprve vyber sebe – učitele<select id="gradeTeacher" required></select></label>
           <label>Třída<select id="gradeClass" required></select></label>
+          <label>Předmět<select id="gradeSubject" required></select></label>
           <label>Datum hodiny<input type="date" id="gradeDate" required></label>
-          <label>Předmět a hodina<select id="gradeLesson" required></select></label>
+          <label>Hodina<select id="gradeLesson" required></select></label>
           <div class="form-field"><span class="field-title">Žáci</span><div id="gradeStudents" class="grade-student-list"></div><small class="hint">Můžeš označit jednoho nebo více žáků.</small></div>
           <label>Známka<select id="gradeValue"><option value="1">1 – Výborný</option><option value="2">2 – Chvalitebný</option><option value="3">3 – Dobrý</option><option value="4">4 – Dostatečný</option><option value="5">5 – Nedostatečný</option></select></label>
           <label>Váha známky<select id="gradeWeight"><option value="1">1 – běžná</option><option value="2">2 – větší</option><option value="3">3 – vysoká</option></select></label>

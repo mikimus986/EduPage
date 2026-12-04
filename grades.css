@@ -103,3 +103,6 @@
 .student-average { width: 90px; text-align: center !important; }
 .student-average strong { display: inline-block; min-width: 48px; padding: 7px 9px; border-radius: 8px; background: rgba(23, 105, 170, .1); color: #1769aa; font-size: 16px; }
 .grade-average-hint { margin: 9px 2px 0; color: var(--muted, #667085); font-size: 12px; }
+.student-grade-table th:nth-child(2),
+.student-grade-table td:nth-child(2) { min-width: 150px; }
+.student-grade-table th:last-child { min-width: 125px; }
