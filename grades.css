@@ -103,6 +103,21 @@
 .student-average { width: 90px; text-align: center !important; }
 .student-average strong { display: inline-block; min-width: 48px; padding: 7px 9px; border-radius: 8px; background: rgba(23, 105, 170, .1); color: #1769aa; font-size: 16px; }
 .grade-average-hint { margin: 9px 2px 0; color: var(--muted, #667085); font-size: 12px; }
-.student-grade-table th:nth-child(2),
-.student-grade-table td:nth-child(2) { min-width: 150px; }
-.student-grade-table th:last-child { min-width: 125px; }
+
+/* Rozklikávací přehled žáka a známky podle předmětů */
+.student-expand-list { display:flex; flex-direction:column; gap:8px; }
+.student-expand-row { border:1px solid var(--border, #d9e0e8); border-radius:11px; background:var(--surface, #fff); overflow:hidden; }
+.student-expand-row > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; cursor:pointer; list-style:none; }
+.student-expand-row > summary::-webkit-details-marker { display:none; }
+.student-expand-row > summary::after { content:"▾"; color:var(--muted, #667085); margin-left:8px; }
+.student-expand-row[open] > summary::after { content:"▴"; }
+.student-expand-row > summary:hover { background:rgba(23,105,170,.045); }
+.student-expand-row > summary small { display:block; margin-top:3px; color:var(--muted, #667085); font-size:12px; font-weight:400; }
+.student-subject-count { margin-left:auto; color:var(--muted, #667085); font-size:12px; }
+.student-subject-list { border-top:1px solid var(--border, #e4e8ee); padding:0 16px; }
+.student-subject-row { display:grid; grid-template-columns:minmax(130px, 190px) minmax(180px, 1fr) auto; align-items:center; gap:14px; padding:13px 0; border-bottom:1px solid var(--border, #e4e8ee); }
+.student-subject-row:last-child { border-bottom:0; }
+.student-subject-name { color:var(--text, #263445); }
+.student-subject-average { white-space:nowrap; color:var(--muted, #667085); font-size:13px; }
+.student-subject-average strong { display:inline-block; min-width:38px; margin-left:4px; padding:6px 8px; border-radius:7px; background:rgba(23,105,170,.1); color:#1769aa; text-align:center; font-size:15px; }
+@media (max-width:700px) { .student-subject-row { grid-template-columns:1fr; gap:8px; } .student-subject-average { justify-self:start; } }
