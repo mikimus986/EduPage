@@ -21,11 +21,31 @@ function fillLessons(prefix){
 }
 function fillStudents(){
  const c=$("#gradeClass").value,d=dayOf($("#gradeDate").value),teacher=$("#gradeTeacher").value,subject=$("#gradeSubject").value,pick=$("#gradeLesson").value,container=$("#gradeStudents");
- let group=null;
- if(pick){const [p,i]=pick.split("|"),lesson=items(c,d,p)[Number(i)];if(lesson?.shortSubject==="Tv")group=teacher==="NEZD"?"A":teacher==="BALU"?"B":null;else if(items(c,d,p).length>1)group=Number(i)===0?"A":"B";}
- const roster=data.students[c]||[],visible=roster.filter(s=>!group||s.group===group);
- container.innerHTML=visible.map(s=>`<label class="grade-student-option"><input type="checkbox" name="gradeStudent" value="${esc(s.id)}"><span>${esc(s.name)} <small>${s.gender||`Skupina ${s.group}`}</small></span></label>`).join("")||'<p class="empty-state">Nejsou dostupní žáci.</p>';
- $("#gradeGroupHint").textContent=group?`Vybrána skupina: ${group==="A"?"kluci":"holky"}.`:"Zobrazeni jsou všichni žáci třídy.";
+ let group=null,gender=null,allowedNames=null,hint="Zobrazeni jsou všichni žáci třídy podle stálého rozdělení skupin.";
+ let lesson=null;
+ if(pick){const [p,i]=pick.split("|");lesson=items(c,d,p)[Number(i)];
+  if(lesson?.shortSubject==="Tv"){
+   gender=teacher==="NEZD"?"kluci":teacher==="BALU"?"holky":null;
+   hint=gender?`Tělocvik – zobrazeni jsou pouze ${gender}.`:"Vyber učitele tělocviku.";
+  }else if(items(c,d,p).length>1){group=Number(i)===0?"A":"B";hint=`Vybrána stálá ${group}. skupina.`;}
+  if(lesson?.shortSubject==="PnP"){
+   if(c==="7"){
+    allowedNames=data.enrollment?.pnp7||[];
+    hint="Přípravu na přijímací zkoušky v 7. třídě mají pouze určení žáci.";
+   }else if(c==="9"){
+    allowedNames=data.enrollment?.pnp9ByGroup?.[group]||[];
+    hint=`Příprava na přijímací zkoušky – 9. třída, skupina ${group}: pouze 5 určených žáků.`;
+   }
+  }
+  if(lesson?.shortSubject==="sAj"&&c==="9"){
+   allowedNames=data.enrollment?.englishSeminar9||[];
+   hint="Seminář anglického jazyka v 9. třídě má pouze 7 určených žáků.";
+  }
+ }
+ const roster=data.students[c]||[];
+ const visible=roster.filter(st=>(!group||st.group===group)&&(!gender||st.gender===gender)&&(!allowedNames||allowedNames.includes(st.name)));
+ container.innerHTML=visible.map(st=>`<label class="grade-student-option"><input type="checkbox" name="gradeStudent" value="${esc(st.id)}"><span>${esc(st.name)} <small>${esc(st.group=== "A"?"Skupina A":"Skupina B")}${lesson?.shortSubject==="Tv"?` · ${esc(st.gender)}`:""}</small></span></label>`).join("")||'<p class="empty-state">Pro tuto hodinu nejsou žádní zařazení žáci.</p>';
+ $("#gradeGroupHint").textContent=hint;
 }
 function renderGrades(){
  const teacher=$("#gradeFilterTeacher").value,c=$("#gradeFilterClass").value,list=$("#gradeList"),students=[];
