@@ -121,3 +121,29 @@
 .student-subject-average { white-space:nowrap; color:var(--muted, #667085); font-size:13px; }
 .student-subject-average strong { display:inline-block; min-width:38px; margin-left:4px; padding:6px 8px; border-radius:7px; background:rgba(23,105,170,.1); color:#1769aa; text-align:center; font-size:15px; }
 @media (max-width:700px) { .student-subject-row { grid-template-columns:1fr; gap:8px; } .student-subject-average { justify-self:start; } }
+
+
+/* Přehled známek: samostatný řádek pro žáka a předmět */
+.subject-grade-table { display:grid; gap:8px; }
+.subject-grade-row {
+  display:grid;
+  grid-template-columns:minmax(150px,1.1fr) minmax(130px,.8fr) minmax(180px,1.6fr) minmax(115px,.65fr);
+  align-items:center; gap:12px; padding:12px 14px;
+  background:#fff; border:1px solid var(--border); border-radius:9px;
+}
+.subject-grade-student { display:flex; flex-direction:column; gap:4px; }
+.subject-grade-student small { color:var(--muted); font-size:12px; }
+.subject-grade-name { color:#214d77; }
+.subject-grade-row .student-grade-list { display:flex; flex-wrap:wrap; gap:6px; }
+.subject-grade-row .student-subject-average { text-align:right; white-space:nowrap; }
+.timetable-event {
+  margin-top:10px; padding:10px 12px; border-left:4px solid #d59a20;
+  border-radius:6px; background:#fff7df; color:#60470b;
+}
+.timetable-event strong,.timetable-event small { display:block; }
+.timetable-event small { margin-top:4px; color:#79652f; }
+@media(max-width:850px) {
+  .subject-grade-row { grid-template-columns:1fr 1fr; }
+  .subject-grade-row .student-grade-list { grid-column:1 / -1; }
+  .subject-grade-row .student-subject-average { text-align:left; }
+}

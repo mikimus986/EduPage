@@ -1,23 +1,18 @@
-
-// Smyšlené ukázkové seznamy žáků. Skupiny A/B jsou stálé a nemění se.
 (() => {
-  const firstNames = [
-    "Adam","Barbora","Daniel","Eliška","Filip","Gabriela","Jakub","Karolína",
-    "Matěj","Natálie","Ondřej","Tereza","Vojtěch","Anna","David","Klára",
-    "Lukáš","Sofie","Tomáš","Veronika"
-  ];
-  const surnames = [
-    "Novák","Svobodová","Dvořák","Černá","Procházka","Kučerová","Veselý","Horáková",
-    "Němec","Marková","Pokorný","Pospíšilová","Hájek","Králová","Jelínek","Růžičková",
-    "Beneš","Fialová","Sedláček","Kolářová"
-  ];
-  const students = {};
-  ["6","7","8","9"].forEach(classId => {
-    students[classId] = firstNames.map((first, i) => ({
-      id: `${classId}-${String(i+1).padStart(2,"0")}`,
-      name: `${first} ${surnames[i]}`,
-      group: i < 10 ? "A" : "B"
-    }));
+  const roster7 = [
+    ["Adam Novák","Barbora Svobodová","Daniel Dvořák","Eliška Černá","Filip Procházka","Gabriela Kučerová","Jakub Veselý","Karolína Horáková","Matěj Němec","Natálie Marková","Ondřej Pokorný","Tereza Pospíšilová","Vojtěch Hájek","Anna Králová","David Jelínek","Klára Růžičková","Lukáš Beneš","Sofie Fialová","Tomáš Sedláček","Veronika Kolářová"]
+  ][0];
+  const rosters = {
+    "6":["Aleš Konečný","Bára Malá","Boris Kříž","Cecílie Urbanová","Čeněk Blažek","Diana Vlčková","Dominik Šimek","Ema Bartošová","Erik Tichý","Hana Poláková","Jáchym Marek","Julie Navrátilová","Kryštof Pokorný","Laura Kučerová","Marek Veselý","Nela Černá","Patrik Beneš","Petra Fialová","Radek Doležal","Šárka Krejčí"],
+    "8":["Antonín Beran","Beáta Holubová","Bohumil Kratochvíl","Denisa Křížová","Dušan Vávra","Edita Němcová","František Blažek","Hana Křížová","Igor Čermák","Jana Hrušková","Kamil Procházka","Leona Marešová","Milan Toman","Nikola Pospíšilová","Oliver Štěpánek","Pavla Bílá","Richard Kovář","Simona Pokorná","Václav Růžička","Zuzana Dvořáková"],
+    "9":["Andrej Fiala","Aneta Králová","Benedikt Marek","Denisová Alena","Eduard Černý","Frida Veselá","Gustav Novotný","Ivana Němcová","Jaroslav Šimek","Karolína Křížová","Ladislav Urban","Magdalena Blažková","Norbert Tichý","Olga Beranová","Pavel Holub","Renata Vávrová","Stanislav Doležal","Tereza Bílá","Viktor Hruška","Zdena Konečná"]
+  };
+  const female = new Set(["Barbora","Eliška","Gabriela","Karolína","Natálie","Tereza","Anna","Klára","Sofie","Veronika","Bára","Cecílie","Diana","Ema","Hana","Julie","Laura","Nela","Petra","Šárka","Beáta","Denisa","Edita","Jana","Leona","Nikola","Pavla","Simona","Zuzana","Aneta","Frida","Ivana","Magdalena","Olga","Renata","Zdena"]);
+  const make = (classId,names) => names.map((name,i) => {
+    const first=name.split(" ")[0];
+    const isGirl=female.has(first);
+    return {id:`${classId}-${String(i+1).padStart(2,"0")}`,name,group:isGirl?"B":"A",gender:isGirl?"holky":"kluci"};
   });
-  window.schoolData.students = students;
+  const students={"6":make("6",rosters["6"]),"7":make("7",roster7),"8":make("8",rosters["8"]),"9":make("9",rosters["9"])};
+  window.schoolData.students=students;
 })();

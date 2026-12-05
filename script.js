@@ -270,7 +270,26 @@
         `;
       }
 
-      if (!allSub?.cancelled) {
+      if (!allSub?.cancelled && allSub && items.length > 1) {
+        const subject = allSub.subject?.trim() || allSub.originalSubject || items[0].subject;
+        const teacher = allSub.teacher || "Neuveden";
+        const room = allSub.room || "";
+        html += `
+          <div class="daily-group">
+            <div class="daily-group-heading">
+              <div class="daily-subject">${esc(subject)}</div>
+              ${room ? `<div class="daily-room-badge">${esc(room)}</div>` : ""}
+            </div>
+            <div class="daily-teacher">Učitel: ${esc(teacher)}</div>
+            ${allSub.note ? `<div class="daily-note">${esc(allSub.note)}</div>` : ""}
+            <div class="substitution-highlight">
+              <strong>Suplování celé hodiny – všechny skupiny spojeny</strong>
+              <span class="old-value">${esc(allSub.originalTeacher || items.map(x=>x.teacher).join(" / "))}</span>
+              →
+              <span class="new-value">${esc(teacher)}</span>
+            </div>
+          </div>`;
+      } else if (!allSub?.cancelled) {
         items.forEach((item, index) => {
           const sub = findSub(date, classId, period, index);
 
@@ -333,6 +352,13 @@
           html += "</div>";
         });
       }
+
+      const dayEvents = (window.schoolEvents ? window.schoolEvents() : []).filter(ev =>
+        ev.date === date && String(ev.classId) === String(classId) && String(ev.period) === String(period)
+      );
+      dayEvents.forEach(ev => {
+        html += `<div class="timetable-event"><strong>${esc(ev.type || "Událost")}: ${esc(ev.title)}</strong><small>${esc(ev.subject || "")} · ${esc(ev.teacherName || "")}</small></div>`;
+      });
 
       html += "</div></article>";
     });
@@ -465,10 +491,10 @@
         period,
         groupIndex,
         originalSubject: $("#subOriginalSubject").value.trim() ||
-          item?.subject || "",
+          item?.subject || (items[0]?.subject || ""),
         subject: $("#subSubject").value.trim(),
         originalTeacher: $("#subOriginalTeacher").value.trim() ||
-          item?.teacher || "",
+          item?.teacher || (groupIndex == null && items.length > 1 ? [...new Set(items.map(x => x.teacher))].join(" / ") : ""),
         teacher: cancelled ? "" : teacher,
         room: $("#subRoom").value.trim(),
         note: $("#subNote").value.trim(),
