@@ -28,20 +28,22 @@ function fillStudents(){
  $("#gradeGroupHint").textContent=group?`Vybrána skupina: ${group==="A"?"kluci":"holky"}.`:"Zobrazeni jsou všichni žáci třídy.";
 }
 function renderGrades(){
- const teacher=$("#gradeFilterTeacher").value,c=$("#gradeFilterClass").value, list=$("#gradeList"),rows=[];
+ const teacher=$("#gradeFilterTeacher").value,c=$("#gradeFilterClass").value,list=$("#gradeList"),students=[];
  (c==="all"?data.classes:[c]).forEach(cid=>{
   (data.students[cid]||[]).forEach(st=>{
    const own=grades.filter(g=>g.classId===cid&&g.studentId===st.id&&(teacher==="all"||g.teacherCode===teacher));
    const subjects=[...new Set(own.map(g=>g.subject))].sort((a,b)=>a.localeCompare(b,"cs"));
-   subjects.forEach(sub=>{
+   if(!subjects.length)return;
+   const subjectRows=subjects.map(sub=>{
     const gs=own.filter(g=>g.subject===sub).sort((a,b)=>a.date.localeCompare(b.date)||(a.createdAt||"").localeCompare(b.createdAt||""));
     const w=gs.reduce((a,g)=>a+Number(g.weight||1),0),avg=w?gs.reduce((a,g)=>a+Number(g.grade)*Number(g.weight||1),0)/w:null;
     const marks=gs.map(g=>`<span class="student-grade-chip" title="${esc(g.date)} · ${esc(g.teacherName)} · váha ${esc(g.weight)}"><strong>${esc(g.grade)}</strong><small>${esc(g.date)}</small><button type="button" class="grade-chip-delete" data-grade-delete="${esc(g.id)}" aria-label="Smazat známku">×</button></span>`).join("");
-    rows.push(`<div class="subject-grade-row"><div class="subject-grade-student"><strong>${esc(st.name)}</strong><small>${esc(cid)}. třída</small></div><strong class="subject-grade-name">${esc(sub)}</strong><div class="student-grade-list">${marks}</div><div class="student-subject-average">Průměr: <strong>${avg===null?"—":avg.toFixed(2).replace(/\.00$/,"")}</strong></div></div>`);
-   });
+    return `<div class="student-subject-row"><strong class="student-subject-name">${esc(sub)}</strong><div class="student-grade-list">${marks}</div><div class="student-subject-average">Průměr:<strong>${avg===null?"—":avg.toFixed(2).replace(/\.00$/," ").trim()}</strong></div></div>`;
+   }).join("");
+   students.push(`<details class="student-expand-row"><summary><span><strong>${esc(st.name)}</strong><small>${esc(cid)}. třída</small></span><span class="student-subject-count">${subjects.length} ${subjects.length===1?"předmět":subjects.length<5?"předměty":"předmětů"}</span></summary><div class="student-subject-list">${subjectRows}</div></details>`);
   });
  });
- list.innerHTML=rows.length?`<div class="subject-grade-table">${rows.join("")}</div><p class="grade-average-hint">Každý řádek představuje jednoho žáka v jednom předmětu. Průměr zohledňuje váhu známek.</p>`:'<div class="empty-state">Pro zvolený filtr zatím nejsou žádné známky.</div>';
+ list.innerHTML=students.length?`<div class="student-expand-list">${students.join("")}</div><p class="grade-average-hint">Rozkliknutím žáka zobrazíš známky rozdělené podle předmětů. Průměr zohledňuje váhu známek.</p>`:'<div class="empty-state">Pro zvolený filtr zatím nejsou žádné známky.</div>';
 }
 function setup(){
  const opts=Object.entries(data.teacherNames).map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join("");
