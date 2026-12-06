@@ -1,6 +1,6 @@
 (function () {
 const subjectNames={Ov:"Občanská výchova",M:"Matematika",Aj:"Anglický jazyk",Př:"Přírodopis",D:"Dějepis",F:"Fyzika",PnP:"Příprava na přijímací zkoušky",Pč:"Pracovní činnosti",Čjl:"Český jazyk a literatura",ČjL:"Český jazyk a literatura",Hv:"Hudební výchova",Z:"Zeměpis",Tv:"Tělesná výchova",Vv:"Výtvarná výchova",Nj:"Německý jazyk",Sj:"Španělský jazyk",Inf:"Informatika",Vz:"Výchova ke zdraví",Ak:"Anglická konverzace",Sh:"Sportovní hry",Ch:"Chemie",sAj:"Seminář anglického jazyka"};
-const teacherNames={MUSM:"Mikuláš Musialek",MUSR:"Robert Musialek",LAVO:"Vojtěch Laichman",MUIV:"Iva Musialková",BALU:"Lucie Balzerová",SPNI:"Nina Špalková",BAFR:"František Bartl",NEZD:"Zdeněk Nečas",VALE:"Pavel Valenta",SION:"Ondřej Šídlák",RYHA:"Hana Rybáková};
+const teacherNames={MUSM:"Mikuláš Musialek",MUSR:"Robert Musialek",LAVO:"Vojtěch Laichman",MUIV:"Iva Musialková",BALU:"Lucie Balzerová",SPNI:"Nina Špalková",BAFR:"František Bartl",NEZD:"Zdeněk Nečas",VALE:"Pavel Valenta",SION:"Ondřej Šídlák",RYHA:"Hana Rybáková"};
 function L(subject,teacher,room=""){return {subject:subjectNames[subject]||subject,shortSubject:subject,teacher:teacherNames[teacher]||teacher,shortTeacher:teacher,room};}
 const days=["Po","Út","St","Čt","Pá"],periods=["1","2","3","4","5A","5B","6","7"];
 const schedules={
