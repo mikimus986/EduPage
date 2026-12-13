@@ -1,5 +1,5 @@
 (function () {
-const subjectNames={Ov:"Občanská výchova",M:"Matematika",Aj:"Anglický jazyk",Př:"Přírodopis",D:"Dějepis",F:"Fyzika",PnP:"Příprava na přijímací zkoušky",Pč:"Pracovní činnosti",Čjl:"Český jazyk a literatura",ČjL:"Český jazyk a literatura",Hv:"Hudební výchova",Z:"Zeměpis",Tv:"Tělesná výchova",Vv:"Výtvarná výchova",Nj:"Německý jazyk",Sj:"Španělský jazyk",Inf:"Informatika",Vz:"Výchova ke zdraví",Ak:"Anglická konverzace",Sh:"Sportovní hry",Ch:"Chemie",sAj:"Seminář anglického jazyka"};
+const subjectNames={Ov:"Občanská výchova",M:"Matematika",Aj:"Anglický jazyk",Př:"Přírodopis",D:"Dějepis",F:"Fyzika",PnP:"Příprava na přijímací zkoušky",Pč:"Pracovní činnosti",Čjl:"Český jazyk a literatura",ČjL:"Český jazyk a literatura",Hv:"Hudební výchova",Z:"Zeměpis",Tv:"Tělesná výchova",Vv:"Výtvarná výchova",Nj:"Německý jazyk",Sj:"Španělský jazyk",Inf:"Informatika",Vz:"Výchova ke zdraví",Ak:"Anglická konverzace",Sh:"Sportovní hry",Ch:"Chemie",PřS:"Přírodovědný seminář",sAj:"Seminář anglického jazyka"};
 const teacherNames={MUSM:"Mikuláš Musialek",MUSR:"Robert Musialek",LAVO:"Vojtěch Laichman",MUIV:"Iva Musialková",BALU:"Lucie Balzerová",SPNI:"Nina Špalková",BAFR:"František Bartl",NEZD:"Zdeněk Nečas",VALE:"Pavel Valenta",SION:"Ondřej Šídlák",RYHA:"Hana Rybáková",CIKL:"Klára Ciříková"};
 function L(subject,teacher,room=""){return {subject:subjectNames[subject]||subject,shortSubject:subject,teacher:teacherNames[teacher]||teacher,shortTeacher:teacher,room};}
 const days=["Po","Út","St","Čt","Pá"],periods=["1","2","3","4","5A","5B","6","7"];
@@ -7,7 +7,7 @@ const schedules={
 "6":{
 Po:{"1":L("Čjl","MUSR","205"),"2":L("Vv","LAVO","205"),"3":L("M","SION","205"),"4":[L("Pč","BAFR","Dílna"),L("Inf","VALE","201")],"5A":[L("Pč","BAFR","Dílna"),L("Inf","VALE","201")],"6":[L("Tv","NEZD","TV1"),L("Tv","BALU","TV2")],"7":[L("Tv","NEZD","TV1"),L("Tv","BALU","TV2")]},
 Út:{"1":L("Čjl","MUSR","205"),"2":L("F","LAVO","205"),"3":L("D","MUSR","205"),"4":L("Z","MUSM","205"),"5A":L("Př","SPNI","205"),"6":L("Aj","SPNI","205")},
-St:{"1":L("Př","SPNI","205"),"2":L("Hv","BAFR","202"),"3":L("Ov","LAVO","205"),"4":L("F","LAVO","205"),"5A":L("M","SION","205")},
+St:{"1":L("Př","SPNI","205"),"2":L("Hv","BAFR","202"),"3":L("Ov","LAVO","205"),"4":L("F","LAVO","205"),"5A":L("M","SION","205"),"6":L("PřS","SPNI","205")},
 Čt:{"1":L("Aj","SPNI","205"),"2":L("Čjl","MUSR","205"),"3":L("D","MUSR","205"),"4":L("M","SION","205"),"5A":[L("Ak","MUIV","205"),L("Sh","NEZD","TV1")]},
 Pá:{"1":L("Aj","SPNI","201"),"2":L("Čjl","MUSR","205"),"3":L("Z","MUSM","205"),"4":L("M","SION","205"),"5B":L("Vz","SPNI","205")}},
 "7":{
