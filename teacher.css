@@ -1,0 +1,251 @@
+
+.teacher-info {
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  border: 1px solid #c9dff2;
+  border-radius: 10px;
+  background: #edf6ff;
+  color: #23435f;
+}
+
+.teacher-info p {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+
+.teacher-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.teacher-toolbar label {
+  width: min(100%, 300px);
+}
+
+.teacher-week {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.teacher-day {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: white;
+}
+
+.teacher-day-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px;
+  background: #124f82;
+  color: white;
+}
+
+.teacher-day-heading strong {
+  font-size: 16px;
+}
+
+.teacher-day-heading span {
+  color: #d8e9f8;
+  font-size: 12px;
+}
+
+.teacher-day-lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px;
+}
+
+.teacher-no-lessons {
+  padding: 12px 4px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.teacher-lesson {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 10px 8px;
+  border: 1px solid #dce5ef;
+  border-radius: 8px;
+  background: #f7faff;
+  color: var(--text);
+  text-align: left;
+}
+
+.teacher-lesson:hover {
+  border-color: var(--primary);
+  background: #edf5fc;
+}
+
+.teacher-lesson.has-record {
+  border-left: 4px solid #23834c;
+}
+
+.teacher-period {
+  display: grid;
+  flex: 0 0 29px;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border-radius: 7px;
+  background: #1769aa;
+  color: white;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.teacher-lesson-main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.teacher-lesson-main strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.teacher-lesson-main small {
+  color: var(--muted);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.teacher-lesson-arrow {
+  color: var(--primary);
+  font-size: 22px;
+}
+
+.teacher-editor {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 3px 12px #24354a08;
+}
+
+.teacher-editor-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.teacher-editor-heading h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.teacher-editor-heading p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.teacher-attendance-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 22px 0 12px;
+}
+
+.teacher-attendance-heading h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.teacher-students {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.teacher-student {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 220px);
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid #e1e7ee;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.teacher-student span {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.teacher-student select {
+  padding: 8px;
+  font-size: 12px;
+}
+
+.teacher-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+#teacherSaveMessage {
+  margin-top: 12px;
+  color: #23834c;
+}
+
+@media (max-width: 1000px) {
+  .teacher-week {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .teacher-week {
+    grid-template-columns: 1fr;
+  }
+
+  .teacher-day-heading {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .teacher-editor {
+    padding: 14px;
+  }
+
+  .teacher-editor-heading {
+    flex-direction: column;
+  }
+
+  .teacher-student {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .teacher-attendance-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .teacher-toolbar label {
+    width: 100%;
+  }
+}
